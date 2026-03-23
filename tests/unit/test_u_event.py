@@ -1,13 +1,10 @@
-import pytest
+import pytest 
 import pytest_mock
 from src.dive.event import Event
 from src.dive.member_service import MemberService
 
 
-@pytest.fixture
-def event():
-    return Event()
-
+@pytest.mark.unit
 def test_get_attendees_empty(event):
     # event = Event()
     attendees = event.get_attendees()
@@ -16,6 +13,7 @@ def test_get_attendees_empty(event):
     assert len(attendees) == 0, "Expected no attendees for a new event"
 
 # Test register_attendee functionality of Event class
+@pytest.mark.unit
 def test_register_attendee(event):
 
     attendee = "Rick"
@@ -27,6 +25,7 @@ def test_register_attendee(event):
 
 
 # Test multiple attendees in list    
+@pytest.mark.unit
 def test_get_attendees__multiple(event):
 
     # register 2 attendees 
@@ -43,6 +42,7 @@ def test_get_attendees__multiple(event):
     assert attendee_1 in attendees
     assert attendee_2 in attendees
 
+@pytest.mark.unit
 def test_register_new_member(event, mocker):
 
     ms = mocker.Mock(spec=MemberService)
@@ -54,3 +54,6 @@ def test_register_new_member(event, mocker):
 
     assert name in attendees
     ms.register_new_member.assert_called()
+
+
+# def test_register_new_member__

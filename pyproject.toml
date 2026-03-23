@@ -13,7 +13,7 @@ dependencies = [
 testpaths = ["tests"]
 # Register markers
 markers = [
-    "unti: ",
+    "unit: ",
     "integration: "
 ]
 python_files = ["test_*.py"]
@@ -22,8 +22,5 @@ python_functions = ["test_*"]
 addopts = [
     "-v",
     "--strict-markers",
-#    "--cov=app",
-#    "--cov-report=term-missing",
-#    "--cov-report=html",
 ]
 pythonpath = ["."]
